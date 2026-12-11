@@ -1,0 +1,1 @@
+python -m uvicorn telco_platform.purchase_service.main:app --reload --app-dir src
