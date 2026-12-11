@@ -3,6 +3,7 @@ import json
 from kafka import KafkaConsumer
 
 from .allocation_processor import process_allocation
+from .producer import publish_allocation_event
 
 consumer = KafkaConsumer(
     "payment_events",
@@ -21,3 +22,5 @@ def listen_for_payment_events():
         print(f"Received payment event: {payment_event}")   
         allocation_result = process_allocation(payment_event)
         print(f"Processed allocation: {allocation_result}")
+        publish_allocation_event(allocation_result)
+        print("Allocation event published to Kafka topic!")
